@@ -1,0 +1,5 @@
+body { background: #f5f7fa; }
+.nav-actions { gap: .5rem; }
+.editor { max-width: 40rem; }
+.card, h1, .nav-actions { overflow-wrap: anywhere; }
+.card p:last-child { margin-bottom: 0; }

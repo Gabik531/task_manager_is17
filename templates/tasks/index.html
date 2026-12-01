@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Управление задачами</h1>
+  <p>Планируйте дела, назначайте сроки и отмечайте выполненные задачи.</p>
+  {% if user.is_authenticated %}
+    <a class="btn btn-primary" href="{% url 'tasks:list' %}">Открыть задачи</a>
+  {% else %}
+    <a class="btn btn-primary" href="{% url 'users:register' %}">Создать аккаунт</a>
+  {% endif %}
+{% endblock %}

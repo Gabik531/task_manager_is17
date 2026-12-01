@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Мои задачи{% endblock %}
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <h1 class="h2">Мои задачи</h1>
+    <a class="btn btn-primary" href="{% url 'tasks:new' %}">Новая задача</a>
+  </div>
+  {% for task in tasks %}
+    <article class="card mb-3 {% if task.completed %}border-success{% elif task.due_date and task.due_date < now %}border-danger{% endif %}">
+      <div class="card-body">
+        <h2 class="h4">{{ task.title }}</h2>
+        <p>{{ task.description|linebreaksbr }}</p>
+        <p>Срок: {% if task.due_date %}{{ task.due_date|date:"d.m.Y H:i" }}{% else %}без срока{% endif %}</p>
+        <p>
+          <span class="badge {% if task.priority == 'high' %}badge-danger{% elif task.priority == 'low' %}badge-secondary{% else %}badge-primary{% endif %}">
+            {{ task.get_priority_display }} приоритет
+          </span>
+          {% if task.completed %}<span class="badge badge-success">Выполнена</span>
+          {% elif task.due_date and task.due_date < now %}<span class="badge badge-danger">Просрочена</span>
+          {% else %}<span class="badge badge-light">В работе</span>{% endif %}
+        </p>
+        <div class="d-flex flex-wrap nav-actions">
+          <a class="btn btn-outline-primary" href="{% url 'tasks:edit' task.pk %}">Редактировать</a>
+          <form method="post" action="{% url 'tasks:toggle' task.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-success">
+              {% if task.completed %}Вернуть в работу{% else %}Выполнить{% endif %}
+            </button>
+          </form>
+          <a class="btn btn-outline-danger" href="{% url 'tasks:delete' task.pk %}">Удалить</a>
+        </div>
+      </div>
+    </article>
+  {% empty %}
+    <p>У вас пока нет задач.</p>
+  {% endfor %}
+{% endblock %}

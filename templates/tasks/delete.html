@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Удаление задачи{% endblock %}
+{% block content %}
+  <h1 class="h2">Удаление задачи</h1>
+  <p>Удалить задачу «{{ task.title }}»?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Подтвердить удаление</button>
+    <a class="btn btn-secondary" href="{% url 'tasks:list' %}">Отмена</a>
+  </form>
+{% endblock %}

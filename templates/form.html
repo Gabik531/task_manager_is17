@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load bootstrap4 %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+  <h1 class="h2">{{ heading }}</h1>
+  <form method="post" class="editor">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    <button class="btn btn-primary" type="submit">{{ submit }}</button>
+  </form>
+{% endblock %}
