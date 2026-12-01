@@ -37,8 +37,8 @@ Compose использует `DJANGO_SECRET_KEY` из серверного `.env
 Локальная учётная запись `demo_admin` создана без пароля. Чтобы открыть демонстрационные данные из неё, установите собственный пароль командой `.\.venv\Scripts\python.exe manage.py changepassword demo_admin`.
 
 ~~~bash
-git clone https://github.com/Gabik531/task_manager.git
-bash task_manager/deploy.sh
+git clone https://github.com/Gabik531/task_manager_is17.git
+bash task_manager_is17/deploy.sh
 ~~~
 
 Для локального запуска через Compose создайте в папке проекта игнорируемый файл `.env` со своим случайным `DJANGO_SECRET_KEY`, затем выполните `docker compose up -d --build`. Порт по умолчанию — 8000 на `127.0.0.1`. При локальном запуске Django без заданного ключа вход действует до перезапуска процесса.
